@@ -49,7 +49,7 @@ const F = {
     });
     const cana = parts.filter((p) => p.tone === "agricola").reduce((a, p) => a + p.v, 0);
     const cw = (cana / total) * W;
-    b += `<path class="brace" d="M1,${y - 8} V${y - 14} H${cw - 2} V${y - 8}"/>` + label(`Cana-de-açúcar: ${fmt(cana, 1)}%`, cw / 2, y - 20, "fk");
+    b += `<path class="brace" d="M1,${y - 8} V${y - 14} H${cw - 2} V${y - 8}"/>` + label(`Cana-de-açúcar: ≈ ${fmt(cana, 0)}%`, cw / 2, y - 20, "fk");
     b += label(unit, W / 2, y + h + 50, "fu");
     return svg(140, b, `Participação: cana ${fmt(cana, 1)}%`);
   },

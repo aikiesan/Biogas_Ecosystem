@@ -1,6 +1,5 @@
 // Referências citadas nas paradas (id -> rótulo e link).
 export const FONTES = {
-  cp2bEvidencia: { t: "CP2b · método do potencial paulista (N4, v5.1)", u: "https://github.com/aikiesan/cp2b-evidencia" },
   pilar: { t: "PILAR-2b · banco canônico de parâmetros (CP2b)", u: "https://cp2b.unicamp.br/pilar2b/pt-BR" },
   simulador: { t: "CP2b · Simulador de biodigestor CSTR", u: "https://aikiesan.github.io/simulador_CSTR/" },
   mmeRenovabio: { t: "MME · RenovaBio: CBIO, metas e certificação", u: "https://www.gov.br/mme/pt-br/assuntos/secretarias/petroleo-gas-natural-e-biocombustiveis/renovabio-1" },

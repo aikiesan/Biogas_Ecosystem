@@ -4,7 +4,7 @@ O foco da experiência é explicar, não calcular. Os números do potencial e do
 
 ## Metano por tonelada de resíduo fresco
 
-Calculado como BMP × ST × SV/ST, usando as medianas de `Pilar-2b/cp2b-workspace/NewLook/data/canonical_parameters/feedstocks.yaml`.
+Calculado como BMP × ST × SV/ST, usando as medianas do banco canônico de parâmetros do PILAR-2b.
 
 | Resíduo | BMP (m³ CH₄/t SV) | ST (%) | SV/ST (%) | m³ CH₄ / t fresca | CH₄ no biogás |
 |---|---|---|---|---|---|
@@ -20,10 +20,10 @@ Calculado como BMP × ST × SV/ST, usando as medianas de `Pilar-2b/cp2b-workspac
 
 ## Potencial do estado de São Paulo
 
-- **≈ 6 bilhões de Nm³ de CH₄ por ano.** É a mediana N4 do CP2b v5.1, com intervalo de 90% entre 5,13 e 6,90 bilhões e 20 mil sorteios Monte Carlo. Fonte: `cp2b-evidencia/docs/METODO_ARTIGO.md`.
-- **Cana ≈ 4/5 do potencial.** A soma de palha, torta, vinhaça e bagaço dá 81,8% da N4. Fonte: o mesmo arquivo.
+- **≈ 6 bilhões de Nm³ de CH₄ por ano.** Total do cenário Real na [plataforma PILAR-2b](https://cp2b.unicamp.br/pilar2b/pt-BR). O método completo está em um artigo do CP2b em preparação.
+- **Cana ≈ 4/5 do potencial.** Palha, torta de filtro, vinhaça e bagaço somados, em valor arredondado.
 - **645 municípios.**
-- **Capacidade instalada de biometano em SP:** ≈ 0,4 milhão de Nm³ por dia (ANP 2024). Fonte: `RESULTADOS_SP_PARA_PAPER_2026-07-30.md`.
+- **Capacidade instalada de biometano em SP:** ≈ 0,4 milhão de Nm³ por dia (ANP 2024).
 
 ## Cogeração (motores a biogás de 0,5–2 MW)
 
