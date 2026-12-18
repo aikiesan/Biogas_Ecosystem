@@ -2,7 +2,7 @@
 // Cada valor indica de onde veio (ver também DATA.md e FONTES em fontes.mjs).
 
 // Metano por tonelada de resíduo fresco = BMP × ST × SV/ST (medianas).
-// Fonte: Pilar-2b, data/canonical_parameters/feedstocks.yaml.
+// Fonte: banco canônico de parâmetros do PILAR-2b.
 // bmp: m³ CH₄/t SV · st: sólidos totais (% da massa fresca) · svst: SV/ST (%) · ch4: % de CH₄ no biogás.
 export const SUBSTRATOS = [
   { id: "gordura", nome: "Gordura (indústria)", setor: "industria", bmp: 850, st: 95, svst: 98, ch4: 72 },
@@ -23,25 +23,23 @@ export const METANO_POR_TONELADA = SUBSTRATOS
   .map((s) => ({ id: s.id, nome: s.nome, setor: s.setor, m3: Math.round(metanoPorTonelada(s)), biogas: Math.round(biogasPorTonelada(s)), ch4: s.ch4 }))
   .sort((a, b) => b.m3 - a.m3);
 
-// Potencial de metano de SP: mediana N4 do CP2b v5.1 (cp2b-evidencia/docs/METODO_ARTIGO.md).
+// Potencial de metano de SP: total do cenário Real na plataforma PILAR-2b (CP2b).
 export const POTENCIAL_SP = {
-  medianaBiAno: 5.97, p5BiAno: 5.13, p95BiAno: 6.9, // bilhões de Nm³ CH₄/ano
+  medianaBiAno: 5.97, // bilhões de Nm³ CH₄/ano
   municipios: 645,
-  // participação na N4 (%)
-  cana: { palha: 40.7, torta: 14.2, vinhaca: 13.6, bagaco: 13.3 },
 };
 export const DIAS_ANO = 365.25;
 export const POTENCIAL_SP_DIA = POTENCIAL_SP.medianaBiAno * 1000 / DIAS_ANO; // milhões m³/dia ≈ 16,3
 export const POTENCIAL_SP_SEG = POTENCIAL_SP.medianaBiAno * 1e9 / (DIAS_ANO * 86400); // m³/s ≈ 189
-// Participação da cana na N4 (%): soma das parcelas (≈ 81,8%).
-export const CANA_PARTICIPACAO = Object.values(POTENCIAL_SP.cana).reduce((a, b) => a + b, 0);
+// Participação da cana (palha, torta, vinhaça e bagaço) no potencial (%), arredondada: ≈ 4/5.
+export const CANA_PARTICIPACAO = 80;
 // Capacidade instalada de biometano em SP (ANP 2024), milhões de Nm³/dia.
 export const CAPACIDADE_SP_DIA = 0.4;
 export const CAPACIDADE_SP_SEG = CAPACIDADE_SP_DIA * 1e6 / 86400; // m³/s ≈ 4,6
 // Quanto do potencial a capacidade instalada já aproveita (%), ≈ 2,4%.
 export const APROVEITAMENTO_SP = (CAPACIDADE_SP_DIA / POTENCIAL_SP_DIA) * 100;
 
-// Composição típica (medianas dos substratos, feedstocks.yaml).
+// Composição típica (medianas dos substratos, PILAR-2b).
 export const BIOGAS = { ch4Min: 52, ch4Max: 72, ch4Tipico: 60 };
 // Especificação do biometano: Resolução ANP nº 1.006/2026 (vigente desde 13/08/2026;
 // revogou as Res. 886/2022 e 906/2022). Base seca, 20 °C e 1 atm.
